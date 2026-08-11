@@ -1,0 +1,23 @@
+<%- include('_header') %>
+
+<section class="form-page">
+  <div class="form-card">
+    <h2>Payment</h2>
+    <div class="summary-box">
+      <p><strong>Workshop:</strong> <%= booking.title %></p>
+      <p><strong>Date:</strong> <%= booking.workshop_date %></p>
+      <p><strong>Amount Due:</strong> $<%= booking.price.toFixed(2) %></p>
+      <p><strong>Status:</strong> <span class="badge badge-pending"><%= booking.payment_status %></span></p>
+    </div>
+    <p class="hint">This is a simulated payment step for course purposes — no real gateway is connected.</p>
+    <form method="POST" action="/booking/<%= booking.id %>/pay">
+      <label>Card Number</label>
+      <input type="text" placeholder="4242 4242 4242 4242" disabled>
+      <label>Expiry / CVC</label>
+      <input type="text" placeholder="12/28 · 123" disabled>
+      <button type="submit" class="btn btn-primary btn-block">Simulate Payment</button>
+    </form>
+  </div>
+</section>
+
+<%- include('_footer') %>

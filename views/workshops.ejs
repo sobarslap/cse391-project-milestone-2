@@ -1,0 +1,42 @@
+<%- include('_header') %>
+
+<section class="page-heading">
+  <h1>Upcoming Workshops</h1>
+  <p>Browse available dates, remaining seats, and pricing below.</p>
+</section>
+
+<section class="workshop-grid">
+  <% workshops.forEach(function(w) { %>
+    <div class="workshop-card">
+      <div class="workshop-card-body">
+        <h3><%= w.title %></h3>
+        <p class="workshop-desc"><%= w.description %></p>
+        <ul class="workshop-meta">
+          <li><strong>Date:</strong> <%= w.workshop_date %></li>
+          <li><strong>Seats Remaining:</strong>
+            <% if (w.seats_remaining <= 0) { %>
+              <span class="badge badge-full">Full</span>
+            <% } else if (w.seats_remaining <= 3) { %>
+              <span class="badge badge-low"><%= w.seats_remaining %> left</span>
+            <% } else { %>
+              <span class="badge badge-ok"><%= w.seats_remaining %> available</span>
+            <% } %>
+          </li>
+          <li><strong>Price:</strong> $<%= w.price.toFixed(2) %></li>
+        </ul>
+      </div>
+      <div class="workshop-card-footer">
+        <% if (w.seats_remaining <= 0) { %>
+          <button class="btn btn-disabled" disabled>Fully Booked</button>
+        <% } else { %>
+          <a href="/book/<%= w.id %>" class="btn btn-primary btn-block">Book Now</a>
+        <% } %>
+      </div>
+    </div>
+  <% }); %>
+  <% if (workshops.length === 0) { %>
+    <p>No workshops currently scheduled. Please check back soon.</p>
+  <% } %>
+</section>
+
+<%- include('_footer') %>

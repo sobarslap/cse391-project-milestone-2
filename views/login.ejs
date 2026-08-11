@@ -1,0 +1,21 @@
+<%- include('_header') %>
+
+<section class="form-page">
+  <div class="form-card">
+    <h2>Log In</h2>
+    <p class="subtitle">Access your account to book workshops.</p>
+    <form method="POST" action="/login">
+      <label>Email *</label>
+      <input type="email" name="email" value="<%= form.email || '' %>" required>
+
+      <label>Password *</label>
+      <input type="password" name="password" required>
+
+      <button type="submit" class="btn btn-primary btn-block">Log In</button>
+    </form>
+    <p class="form-footer-link">Don't have an account? <a href="/register">Sign up</a></p>
+    <p class="hint">Admin demo login: admin@workshops.com / admin123</p>
+  </div>
+</section>
+
+<%- include('_footer') %>

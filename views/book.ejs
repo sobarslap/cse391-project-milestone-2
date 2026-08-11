@@ -1,0 +1,23 @@
+<%- include('_header') %>
+
+<section class="form-page">
+  <div class="form-card">
+    <h2>Confirm Your Booking</h2>
+    <div class="summary-box">
+      <p><strong>Workshop:</strong> <%= workshop.title %></p>
+      <p><strong>Date:</strong> <%= workshop.workshop_date %></p>
+      <p><strong>Price:</strong> $<%= workshop.price.toFixed(2) %></p>
+      <p><strong>Seats Remaining:</strong> <%= seatsRemaining %></p>
+    </div>
+
+    <h3>Attendee Details</h3>
+    <p><strong>Name:</strong> <%= currentUser.name %></p>
+    <p><strong>Email:</strong> <%= currentUser.email %></p>
+
+    <form method="POST" action="/book/<%= workshop.id %>">
+      <button type="submit" class="btn btn-primary btn-block">Confirm & Proceed to Payment</button>
+    </form>
+  </div>
+</section>
+
+<%- include('_footer') %>

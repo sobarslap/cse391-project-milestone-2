@@ -1,0 +1,105 @@
+<%- include('_header') %>
+
+<section class="page-heading">
+  <h1>Admin Dashboard</h1>
+  <p>Manage workshops, registrations, and expressions of interest.</p>
+</section>
+
+<section class="admin-section">
+  <div class="admin-section-head">
+    <h2>Workshops</h2>
+    <a href="/admin/workshops/new" class="btn btn-primary">+ New Workshop</a>
+  </div>
+  <table class="data-table">
+    <thead>
+      <tr><th>Title</th><th>Date</th><th>Capacity</th><th>Price</th><th>Status</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <% workshops.forEach(function(w) { %>
+        <tr>
+          <td><%= w.title %></td>
+          <td><%= w.workshop_date %></td>
+          <td><%= w.capacity %></td>
+          <td>$<%= w.price.toFixed(2) %></td>
+          <td><span class="badge <%= w.status === 'active' ? 'badge-ok' : 'badge-full' %>"><%= w.status %></span></td>
+          <td>
+            <a href="/admin/workshops/<%= w.id %>/edit">Edit</a>
+            <% if (w.status === 'active') { %>
+              &nbsp;|&nbsp;
+              <form action="/admin/workshops/<%= w.id %>/cancel" method="POST" class="inline-form">
+                <button type="submit" class="link-btn" onclick="return confirm('Cancel this workshop?')">Cancel</button>
+              </form>
+            <% } %>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+</section>
+
+<section class="admin-section">
+  <div class="admin-section-head">
+    <h2>Registrations / Bookings</h2>
+  </div>
+  <form method="GET" action="/admin/dashboard" class="filter-bar">
+    <select name="workshop_id">
+      <option value="">All Workshops</option>
+      <% workshops.forEach(function(w) { %>
+        <option value="<%= w.id %>" <%= filters.workshop_id == w.id ? 'selected' : '' %>><%= w.title %> (<%= w.workshop_date %>)</option>
+      <% }); %>
+    </select>
+    <select name="status">
+      <option value="">All Payment Statuses</option>
+      <option value="Pending" <%= filters.status === 'Pending' ? 'selected' : '' %>>Pending</option>
+      <option value="Paid" <%= filters.status === 'Paid' ? 'selected' : '' %>>Paid</option>
+    </select>
+    <button type="submit" class="btn btn-secondary">Filter</button>
+  </form>
+  <table class="data-table">
+    <thead>
+      <tr><th>Attendee</th><th>Email</th><th>Workshop</th><th>Date</th><th>Payment Status</th></tr>
+    </thead>
+    <tbody>
+      <% bookings.forEach(function(b) { %>
+        <tr>
+          <td><%= b.user_name %></td>
+          <td><%= b.email %></td>
+          <td><%= b.title %></td>
+          <td><%= b.workshop_date %></td>
+          <td><span class="badge <%= b.payment_status === 'Paid' ? 'badge-ok' : 'badge-pending' %>"><%= b.payment_status %></span></td>
+        </tr>
+      <% }); %>
+      <% if (bookings.length === 0) { %>
+        <tr><td colspan="5">No bookings match this filter.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</section>
+
+<section class="admin-section">
+  <div class="admin-section-head">
+    <h2>Expressions of Interest</h2>
+  </div>
+  <table class="data-table">
+    <thead>
+      <tr><th>Name</th><th>Company</th><th>Email</th><th>Phone</th><th>Workshop Interested</th><th>Submitted</th></tr>
+    </thead>
+    <tbody>
+      <% eois.forEach(function(e) { %>
+        <tr>
+          <td><%= e.name %></td>
+          <td><%= e.company %></td>
+          <td><%= e.email %></td>
+          <td><%= e.phone %></td>
+          <td><%= e.workshop_title || 'N/A' %></td>
+          <td><%= e.created_at %></td>
+        </tr>
+      <% }); %>
+      <% if (eois.length === 0) { %>
+        <tr><td colspan="6">No expressions of interest yet.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</section>
+
+<%- include('_footer') %>

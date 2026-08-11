@@ -1,0 +1,16 @@
+<%- include('_header') %>
+
+<section class="form-page">
+  <div class="form-card success-card">
+    <div class="check-icon">&#10003;</div>
+    <h2>Thank You, <%= name %>!</h2>
+    <p class="subtitle">Your expression of interest for <strong><%= workshop.title %></strong> (<%= workshop.workshop_date %>) has been received.</p>
+    <p>An automated acknowledgment has been sent to your email. Our team will contact you shortly with more information.</p>
+    <div class="hero-actions">
+      <a href="/workshops" class="btn btn-primary">View All Workshops</a>
+      <a href="/" class="btn btn-secondary">Back to Home</a>
+    </div>
+  </div>
+</section>
+
+<%- include('_footer') %>

@@ -1,0 +1,27 @@
+<%- include('_header') %>
+
+<section class="form-page">
+  <div class="form-card">
+    <h2><%= workshop ? 'Edit Workshop' : 'New Workshop' %></h2>
+    <form method="POST" action="<%= workshop ? '/admin/workshops/' + workshop.id + '/edit' : '/admin/workshops/new' %>">
+      <label>Title *</label>
+      <input type="text" name="title" value="<%= workshop ? workshop.title : '' %>" required>
+
+      <label>Description</label>
+      <textarea name="description" rows="3"><%= workshop ? workshop.description : '' %></textarea>
+
+      <label>Date *</label>
+      <input type="date" name="workshop_date" value="<%= workshop ? workshop.workshop_date : '' %>" required>
+
+      <label>Capacity *</label>
+      <input type="number" name="capacity" min="1" value="<%= workshop ? workshop.capacity : '' %>" required>
+
+      <label>Price (USD) *</label>
+      <input type="number" step="0.01" min="0" name="price" value="<%= workshop ? workshop.price : '' %>" required>
+
+      <button type="submit" class="btn btn-primary btn-block"><%= workshop ? 'Save Changes' : 'Create Workshop' %></button>
+    </form>
+  </div>
+</section>
+
+<%- include('_footer') %>

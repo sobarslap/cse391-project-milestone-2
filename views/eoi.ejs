@@ -1,0 +1,35 @@
+<%- include('_header') %>
+
+<section class="form-page">
+  <div class="form-card">
+    <h2>Express Your Interest</h2>
+    <p class="subtitle">Let us know which workshop you're interested in and we'll follow up with details.</p>
+    <form method="POST" action="/eoi">
+      <label>Full Name *</label>
+      <input type="text" name="name" value="<%= form.name || '' %>" required>
+
+      <label>Company</label>
+      <input type="text" name="company" value="<%= form.company || '' %>">
+
+      <label>Email *</label>
+      <input type="email" name="email" value="<%= form.email || '' %>" required>
+
+      <label>Phone</label>
+      <input type="text" name="phone" value="<%= form.phone || '' %>">
+
+      <label>Workshop of Interest *</label>
+      <select name="workshop_id" required>
+        <option value="">-- Select a workshop --</option>
+        <% workshops.forEach(function(w) { %>
+          <option value="<%= w.id %>" <%= form.workshop_id == w.id ? 'selected' : '' %>>
+            <%= w.title %> — <%= w.workshop_date %>
+          </option>
+        <% }); %>
+      </select>
+
+      <button type="submit" class="btn btn-primary btn-block">Submit Expression of Interest</button>
+    </form>
+  </div>
+</section>
+
+<%- include('_footer') %>
